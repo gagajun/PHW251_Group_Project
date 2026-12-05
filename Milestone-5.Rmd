@@ -19,7 +19,7 @@ library(kableExtra)
 ### 2.1. Data Source & Year
 
 | Dataset \# | Dataset Name | Source | Year |
-|---------|-------------------------------------|-------------|------------|
+|--------------|--------------------------------|--------------|--------------|
 | 1 | Calenviroscreen environmental measures | [OEHHA](https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40) | 2021 |
 | 2 | Cal Enviro Screen (CES) scores and demographics | [OEHHA](https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40) | 2021 |
 | 3 | Asthma emergency department (ED) visits/rates | [California HHS](https://data.chhs.ca.gov/dataset/asthma-emergency-department-visit-rates/resource/94d84508-8046-40a7-b8d9-0ed73b13b697) | 2015 - 2020 |
@@ -33,14 +33,6 @@ library(kableExtra)
 - Dataset 2: Cal Enviro Screen (CES) scores and demographics
 
 - Dataset 3: Asthma emergency department (ED) visits/rates
-
-We selected the following variables from each data set and joined them together:
-
-- 
-
-- ces_scores_demog: ces_4_0_score
-
-- 
 
 ```{r message=FALSE, echo=FALSE}
 # Data import and clean the variable names
@@ -84,11 +76,28 @@ data_joined <- chhs_asthma_prep %>%
 
 ### 2.3 Analytic methods
 
-- chhs_asthma: age_adjusted ED visit rate, most recent year = 2020, total population
+- Research Question 1: Association between asthma ED visit rates and county-level CES scores
+
+Dataset 3 contains asthma ED visit rates from 2015 to 2020. We selected 2020, the most recent year available, to better align with the release year of CalEnviroScreen 4.0 (2021). The census tract-level CES scores from Dataset 2 were summarized at the county level using a weighted mean, with each census tract's population as its weight. We created a scatterplot with a linear regression line to visualize the relationship between the two variables. Pearson correlation coefficients and p-values were calculated to assess the direction, strength, and statistical significance of the association.
+
+- Research Question 2: Association between asthma ED visit rates and specific environmental measures
+
+Three environmental measures from Dataset 1 were selected: PM2.5, drinking water contamination, and hazardous waste. We calculated the mean of each measure across census tracts within each county. These county-level averages were then compared with the 2020 age-adjusted asthma ED visit rates from Dataset 3. Pearson correlation coefficients and p-values were calculated separately for each environmental measure. The results were presented in a summary table to assess which environmental measures may warrant further investigation.
 
 ## 3 visualizations and Results
 
-#### 3.1 Association between Asthma ED Visit Rates and 3 Environmental Measures (PM 2.5; Drinking Water; and Hazardous Waste) 
+#### 3.1 Association between Asthma ED rates and County CES Score
+
+Visualization
+
+```{r, echo= FALSE}  # Pearson correlation between county CES score and asthma ED rate  ces_cor <- cor.test(data_joined$avg_ces_score,                     data_joined$age_adjusted_ed_visit_rate) # ces_cor$estimate   # correlation (r) # ces_cor$p.value    # p-value  # scatterplot (Sierra County removed due to no 2020 asthma ED rate)  data_joined %>%   filter(!is.na(age_adjusted_ed_visit_rate)) %>%   ggplot(aes(x = avg_ces_score, y = age_adjusted_ed_visit_rate)) +   geom_point(color = "pink", size = 2.5) +   geom_smooth(method = "lm", formula = y ~ x, color = "gray") +   labs(     title = "Asthma ED Visit Rates vs. CalEnviroScreen Score\nby California County, 2020",     subtitle = "Pearson r = 0.26, p = 0.047 (n = 57 counties)",     x = "CalEnviroScreen 4.0 Score\n(Population-Weighted County Average)",     y = "Age-Adjusted Asthma ED Visits\nper 10,000 Residents",     caption = "Line shows linear fit with 95% confidence band. Sierra County excluded (no 2020 data).\nSources: OEHHA CalEnviroScreen 4.0; CHHS Asthma ED Visit Rates by County.") +   theme_minimal() +   theme(plot.title   = element_text(face = "bold"),         plot.caption = element_text(hjust = 0))}
+```
+
+interpretation:
+
+This scatterplot compares each California county's population-weighted CalEnviroScreen 4.0 score with its age-adjusted asthma ED visit rate in 2020. It demonstrates a weak positive correlation (r = 0.26, p = 0.047) as counties with greater cumulative environmental burden tended to have slightly higher asthma ED rates. However, the points are widely scattered around the trend line, and some of the highest asthma ED rates (above 40 per 10,000) occurred in counties with below-average CES scores. This suggests that the overall CES score alone is not a strong predictor of county asthma ED rates and that specific environmental exposures and other county factors should be examined.
+
+#### 3.2 Association between Asthma ED Visit Rates and 3 Environmental Measures (PM 2.5; Drinking Water; and Hazardous Waste)
 
 Visualization:
 
@@ -127,41 +136,5 @@ kable(table1,
 Results:
 
 The age-adjusted asthma ED visit rate showed weak correlations with PM2.5 (r = -0.07), Drinking Water (r = 0.07), and Hazardous Waste (r = -0.18), and none of these correlations were statistically significant (all p \> 0.05). Based on this county-level analysis, there is no strong evidence of a association between asthma ED visit rates and these 3 environmental measures.
-
-#### 3.2 Association between Asthma ED rates and County CES Score
-
-Visualization
-
-```{r, echo= FALSE}
-
-# Pearson correlation between county CES score and asthma ED rate
-
-ces_cor <- cor.test(data_joined$avg_ces_score,
-                    data_joined$age_adjusted_ed_visit_rate)
-# ces_cor$estimate   # correlation (r)
-# ces_cor$p.value    # p-value
-
-# scatterplot (Sierra County removed due to no 2020 asthma ED rate)
-
-data_joined %>%
-  filter(!is.na(age_adjusted_ed_visit_rate)) %>%
-  ggplot(aes(x = avg_ces_score, y = age_adjusted_ed_visit_rate)) +
-  geom_point(color = "pink", size = 2.5) +
-  geom_smooth(method = "lm", formula = y ~ x, color = "gray") +
-  labs(
-    title = "Asthma ED Visit Rates vs. CalEnviroScreen Score\nby California County, 2020",
-    subtitle = "Pearson r = 0.26, p = 0.047 (n = 57 counties)",
-    x = "CalEnviroScreen 4.0 Score\n(Population-Weighted County Average)",
-    y = "Age-Adjusted Asthma ED Visits\nper 10,000 Residents",
-    caption = "Line shows linear fit with 95% confidence band. Sierra County excluded (no 2020 data).\nSources: OEHHA CalEnviroScreen 4.0; CHHS Asthma ED Visit Rates by County.") +
-  theme_minimal() +
-  theme(plot.title   = element_text(face = "bold"),
-        plot.caption = element_text(hjust = 0))
-
-```
-
-Result / interpretation:
-
-This scatterplot compares each California county's population-weighted CalEnviroScreen 4.0 score with its age-adjusted asthma ED visit rate in 2020. It demonstrates a weak positive correlation (r = 0.26, p = 0.047) as counties with greater cumulative environmental burden tended to have slightly higher asthma ED rates. However, the points are widely scattered around the trend line, and some of the highest asthma ED rates (above 40 per 10,000) occurred in counties with below-average CES scores. This suggests that the overall CES score alone is not a strong predictor of county asthma ED rates and that specific environmental exposures and other county factors should be examined.
 
 ## 4. Discussion
