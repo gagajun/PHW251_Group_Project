@@ -16,7 +16,7 @@ library(kableExtra)
 
 Asthma is one of the most common chronic diseases in California. An emergency department (ED) visit for asthma usually means the disease was not well controlled, and many of these visits can be prevented. Air pollution and other environmental contaminants can trigger asthma attacks, and these exposures are not spread evenly across the state. Our public health agency has been asked to identify California counties where environmental interventions could help reduce acute asthma.
 
-To support this goal, we linked census tract-level environmental data from CalEnviroScreen (CES) 4.0 to county-level asthma ED visit rates from the California Health and Human Services Agency. We asked two questions. First, is a county's overall CES score correlated with its age-adjusted asthma ED visit rate? Second, are county-level averages of three specific environmental measures (PM2.5, drinking water contamination, and hazardous waste) correlated with asthma ED visit rates, and so worth investigating further?
+To support this goal, we linked census tract-level environmental data from CalEnviroScreen (CES) 4.0 to county-level asthma ED visit rates from the California Health and Human Services Agency. We asked two questions. First, is a county's overall CES score correlated with its age-adjusted asthma ED visit rate? Second, are county-level averages of three specific environmental measures (PM2.5, drinking water contamination, and hazardous waste) correlated with asthma ED visit rates, and so worth investigating further? 
 
 ## 2. Methods, for each data source
 
@@ -28,7 +28,11 @@ To support this goal, we linked census tract-level environmental data from CalEn
 | 2 | Cal Enviro Screen (CES) scores and demographics | [OEHHA](https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40) | 2021 |
 | 3 | Asthma emergency department (ED) visits/rates | [California HHS](https://data.chhs.ca.gov/dataset/asthma-emergency-department-visit-rates/resource/94d84508-8046-40a7-b8d9-0ed73b13b697) | 2015 - 2020 |
 
+<<<<<<< HEAD
 #### 2.2. Description of cleaning and creating new variables 
+=======
+#### 2.2. Description of cleaning and creating new variables
+>>>>>>> 22b814a7dd3befc2e8f2b2f646e33de3fa248f20
 
 - Dataset 1: Calenviroscreen environmental measures
 
