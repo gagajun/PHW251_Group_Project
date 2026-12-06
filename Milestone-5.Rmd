@@ -28,7 +28,7 @@ To support this goal, we linked census tract-level environmental data from CalEn
 | 2 | Cal Enviro Screen (CES) scores and demographics | [OEHHA](https://oehha.ca.gov/calenviroscreen/report/calenviroscreen-40) | 2021 |
 | 3 | Asthma emergency department (ED) visits/rates | [California HHS](https://data.chhs.ca.gov/dataset/asthma-emergency-department-visit-rates/resource/94d84508-8046-40a7-b8d9-0ed73b13b697) | 2015 - 2020 |
 
-#### 2.2. Description of cleaning and creating new variables
+#### 2.2. Description of cleaning and creating new variables 
 
 - Dataset 1: Calenviroscreen environmental measures
 
